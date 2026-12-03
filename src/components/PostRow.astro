@@ -1,0 +1,62 @@
+---
+import { type BlogPost } from '../utils/posts';
+
+interface Props {
+  post: BlogPost;
+  withDesc?: boolean;
+}
+
+const { post, withDesc = false } = Astro.props;
+
+const y = post.data.pubDate.getFullYear();
+const m = String(post.data.pubDate.getMonth() + 1).padStart(2, '0');
+const d = String(post.data.pubDate.getDate()).padStart(2, '0');
+const isoDate = `${y}-${m}-${d}`;
+---
+
+<li class="post-item">
+  <time class="post-date" datetime={post.data.pubDate.toISOString()}>{isoDate}</time>
+  <div class="post-main">
+    <a href={`/posts/${post.id}`} class="cactus-link post-title">{post.data.title}</a>
+    {withDesc && <p class="post-excerpt">{post.data.description}</p>}
+  </div>
+</li>
+
+<style>
+  .post-item {
+    display: grid;
+    grid-template-columns: 7.2rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .post-date {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-title {
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .post-excerpt {
+    margin: 0.28rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 560px) {
+    .post-item {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+    .post-date {
+      font-size: 0.78rem;
+    }
+  }
+</style>

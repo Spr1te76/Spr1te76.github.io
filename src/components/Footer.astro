@@ -1,0 +1,57 @@
+---
+import { SITE } from '../site.config';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer container">
+  <div class="footer-copy">
+    Copyright &copy; {year} {SITE.author} ({SITE.handle})
+  </div>
+
+  <nav class="footer-nav" aria-label="页脚链接">
+    <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={SITE.links.cnblogs} target="_blank" rel="noopener noreferrer">Cnblogs</a>
+    <a href={SITE.links.rss} target="_blank">RSS</a>
+  </nav>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-nav a {
+    padding: 0 0.65rem;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+  }
+
+  .footer-nav a:last-child {
+    padding-right: 0;
+  }
+
+  .footer-nav a + a {
+    border-left: 1px solid var(--border);
+  }
+
+  .footer-nav a:hover {
+    color: var(--text-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

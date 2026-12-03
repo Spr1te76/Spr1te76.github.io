@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 Not Found" description="页面不存在">
+  <div class="container">
+    <h1 class="err-title">404 — 页面不存在</h1>
+    <p class="err-desc">抱歉，你访问的链接不存在或已被移动。</p>
+    <p><a href="/" class="cactus-link">← 返回首页</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .err-title {
+    font-size: 1.4rem;
+    color: var(--text-strong);
+    margin: 1rem 0 0.6rem;
+  }
+  .err-desc {
+    color: var(--text-muted);
+    margin: 0 0 1.2rem;
+  }
+</style>

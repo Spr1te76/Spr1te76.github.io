@@ -1,0 +1,183 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{
+  tocHeadings.length > 0 && (
+    <>
+      <!-- Mobile / Narrow Viewport Inline Collapsible Outline -->
+      <details class="toc-mobile">
+        <summary>文章目录</summary>
+        <ul>
+          {tocHeadings.map((h) => (
+            <li class={`depth-${h.depth}`}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      <!-- Wide Desktop Quiet Right-Margin Outline (Antfu / Cactus style) -->
+      <aside class="toc-desktop" aria-label="文章目录">
+        <div class="toc-label">目录</div>
+        <ul>
+          {tocHeadings.map((h) => (
+            <li class={`depth-${h.depth}`}>
+              <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </>
+  )
+}
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  if (links.length > 0) {
+    const slugMap = new Map<string, HTMLAnchorElement>();
+    links.forEach((link) => {
+      const slug = link.getAttribute('data-toc-link');
+      if (slug) slugMap.set(slug, link);
+    });
+
+    const headingEls = Array.from(slugMap.keys())
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    let currentActive = '';
+
+    function setActive(id: string) {
+      if (!id || id === currentActive) return;
+      currentActive = id;
+      links.forEach((l) => l.classList.remove('active'));
+      slugMap.get(id)?.classList.add('active');
+    }
+
+    if (links[0]) setActive(links[0].getAttribute('data-toc-link') || '');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-40px 0px -72% 0px', threshold: [0, 1] }
+    );
+
+    headingEls.forEach((el) => observer.observe(el));
+  }
+</script>
+
+<style>
+  .toc-mobile {
+    margin: 0 0 2rem;
+    padding: 0.7rem 1rem;
+    background: var(--bg-subtle);
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+
+  .toc-mobile summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-strong);
+    user-select: none;
+  }
+
+  .toc-mobile ul {
+    list-style: none;
+    margin: 0.65rem 0 0;
+    padding: 0;
+  }
+
+  .toc-mobile li {
+    margin: 0.32rem 0;
+  }
+
+  .toc-mobile li.depth-3 {
+    padding-left: 1rem;
+  }
+
+  .toc-mobile a {
+    color: var(--text-muted);
+  }
+
+  .toc-mobile a:hover {
+    color: var(--accent);
+  }
+
+  .toc-desktop {
+    display: none;
+  }
+
+  @media (min-width: 1180px) {
+    .toc-mobile {
+      display: none;
+    }
+
+    .toc-desktop {
+      display: block;
+      position: fixed;
+      top: 8.5rem;
+      left: calc(50% + 23.5rem);
+      width: 13.5rem;
+      max-height: calc(100vh - 11rem);
+      overflow-y: auto;
+      font-size: 0.8rem;
+      opacity: 0.62;
+      transition: opacity 0.2s ease;
+    }
+
+    .toc-desktop:hover {
+      opacity: 1;
+    }
+
+    .toc-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-strong);
+      margin-bottom: 0.55rem;
+    }
+
+    .toc-desktop ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-desktop li {
+      margin: 0.3rem 0;
+      line-height: 1.45;
+    }
+
+    .toc-desktop li.depth-3 {
+      padding-left: 0.8rem;
+    }
+
+    .toc-desktop a {
+      display: block;
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+
+    .toc-desktop a:hover {
+      color: var(--text-strong);
+    }
+
+    .toc-desktop a.active {
+      color: var(--accent);
+      font-weight: 500;
+    }
+  }
+</style>

@@ -1,0 +1,201 @@
+---
+import { SITE } from '../site.config';
+
+const pathname = Astro.url.pathname;
+const navItems = [
+  { href: '/', label: '首页' },
+  { href: '/posts', label: '文章' },
+  { href: '/tags', label: '标签' },
+  { href: '/about', label: '关于' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+}
+---
+
+<header class="site-header container">
+  <div class="header-left">
+    <a href="/" class="avatar-link" aria-label={SITE.title}>
+      <img src={SITE.avatar} alt={SITE.handle} class="brand-avatar" width="44" height="44" />
+    </a>
+
+    <div class="brand-main">
+      <a href="/" class="site-title">{SITE.title}</a>
+      <nav class="site-nav" aria-label="主导航">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={['nav-item', { active: isActive(item.href) }]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <button
+      type="button"
+      class="icon-action"
+      data-open-search
+      title="搜索 (⌘K)"
+      aria-label="打开搜索"
+    >
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <path d="m20 20-3.8-3.8"></path>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      id="theme-toggle"
+      class="icon-action"
+      title="切换深浅色"
+      aria-label="切换深浅色"
+    >
+      <svg class="sun-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="moon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2.75rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+  }
+
+  .avatar-link {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .brand-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(15%);
+    transition: filter 0.2s ease;
+  }
+
+  .header-left:hover .brand-avatar {
+    filter: grayscale(0%);
+  }
+
+  .brand-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .site-title {
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-strong);
+    letter-spacing: -0.02em;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-item {
+    position: relative;
+    padding: 0 0.72rem;
+    font-size: 0.88rem;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .nav-item:first-child {
+    padding-left: 0;
+  }
+
+  .nav-item + .nav-item {
+    border-left: 1px dotted var(--border-dashed);
+  }
+
+  .nav-item:hover,
+  .nav-item.active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nav-item.active {
+    font-weight: 600;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .icon-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .icon-action:hover {
+    color: var(--accent);
+    background: var(--bg-subtle);
+  }
+
+  :global([data-theme='dark']) .sun-svg {
+    display: block;
+  }
+  :global([data-theme='dark']) .moon-svg {
+    display: none;
+  }
+  :global([data-theme='light']) .sun-svg {
+    display: none;
+  }
+  :global([data-theme='light']) .moon-svg {
+    display: block;
+  }
+
+  @media (max-width: 560px) {
+    .site-header {
+      padding-top: 1.8rem;
+      padding-bottom: 1.6rem;
+    }
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+    }
+  }
+</style>

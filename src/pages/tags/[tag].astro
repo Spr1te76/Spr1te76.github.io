@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getAllTags, getSortedPosts } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  const tags = getAllTags(posts);
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts.filter((p) => p.data.tags.includes(tag)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`标签: #${tag}`} description={`包含标签 #${tag} 的文章`}>
+  <div class="container">
+    <h1 class="page-title">
+      <a href="/tags" class="muted-crumb">标签</a>
+      <span class="sep">/</span>
+      <span>#{tag}</span>
+    </h1>
+
+    <ul class="post-list">
+      {posts.map((post) => <PostRow post={post} />)}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-title {
+    margin: 0 0 2rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-strong);
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .muted-crumb,
+  .sep {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .muted-crumb:hover {
+    color: var(--accent);
+  }
+
+  .post-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatShortDate, getSortedPosts } from '../../utils/posts';
+
+const posts = await getSortedPosts();
+
+const groupedByYear = posts.reduce<Record<string, typeof posts>>((acc, post) => {
+  const year = String(post.data.pubDate.getFullYear());
+  if (!acc[year]) acc[year] = [];
+  acc[year].push(post);
+  return acc;
+}, {});
+
+const years = Object.keys(groupedByYear).sort((a, b) => Number(b) - Number(a));
+---
+
+<BaseLayout title="文章归档" description="按年份归档的全部文章">
+  <div class="container">
+    <h1 class="page-title">文章归档</h1>
+
+    {
+      years.map((year) => (
+        <section class="year-block">
+          <h2 class="year-title">{year}</h2>
+          <ul class="year-posts">
+            {groupedByYear[year].map((post) => (
+              <li class="year-row">
+                <time class="row-date" datetime={post.data.pubDate.toISOString()}>
+                  {formatShortDate(post.data.pubDate)}
+                </time>
+                <a href={`/posts/${post.id}`} class="cactus-link">
+                  {post.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .page-title {
+    margin: 0 0 2.25rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-strong);
+    letter-spacing: -0.02em;
+  }
+
+  .year-block {
+    margin-bottom: 2.5rem;
+  }
+
+  .year-title {
+    margin: 0 0 0.9rem;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text-strong);
+    font-family: var(--font-mono);
+  }
+
+  .year-posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .year-row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .row-date {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

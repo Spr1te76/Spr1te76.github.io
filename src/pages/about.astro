@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.handle}`}>
+  <div class="container prose">
+    <h1 class="about-title">关于</h1>
+
+    <p>
+      我是 <strong>{SITE.handle}</strong>（{SITE.author}），平时主要从事安全研究与代码审计相关工作。
+    </p>
+
+    <blockquote>
+      <p>{SITE.tagline}</p>
+    </blockquote>
+
+    <p>
+      早些年主要在<a href={SITE.links.cnblogs} target="_blank" rel="noopener noreferrer">博客园</a>记录学习过程，现在将新写的文章与研究复盘迁移到这个基于 Astro 构建的独立静态站，图一个干净、省心、没有多余干扰的阅读环境。
+    </p>
+
+    <h2>关注方向</h2>
+    <ul>
+      <li>互联网暴露面与资产测绘</li>
+      <li>Java / Go / PHP 白盒代码审计</li>
+      <li>Web 架构与复杂业务逻辑漏洞挖掘</li>
+      <li>日常效率工具与自动化脚本折腾</li>
+    </ul>
+
+    <h2>链接</h2>
+    <ul>
+      <li>GitHub：<a href={SITE.links.github} target="_blank" rel="noopener noreferrer">@Spr1te76</a></li>
+      <li>Cnblogs：<a href={SITE.links.cnblogs} target="_blank" rel="noopener noreferrer">cnblogs.com/Spr1te</a></li>
+      <li>订阅：<a href={SITE.links.rss} target="_blank">RSS Feed</a></li>
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-title {
+    margin: 0 0 1.4rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+</style>

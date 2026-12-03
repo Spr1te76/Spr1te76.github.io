@@ -14,28 +14,32 @@ const groupedByYear = posts.reduce<Record<string, typeof posts>>((acc, post) => 
 const years = Object.keys(groupedByYear).sort((a, b) => Number(b) - Number(a));
 ---
 
-<BaseLayout title="文章归档" description="按年份归档的全部文章">
+<BaseLayout title="文章" description="全部文章归档">
   <div class="container">
-    <h1 class="page-title">文章归档</h1>
+    <h1 class="page-title">文章</h1>
 
     {
-      years.map((year) => (
-        <section class="year-block">
-          <h2 class="year-title">{year}</h2>
-          <ul class="year-posts">
-            {groupedByYear[year].map((post) => (
-              <li class="year-row">
-                <time class="row-date" datetime={post.data.pubDate.toISOString()}>
-                  {formatShortDate(post.data.pubDate)}
-                </time>
-                <a href={`/posts/${post.id}`} class="cactus-link">
-                  {post.data.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
+      years.length === 0 ? (
+        <p class="empty-hint">暂无文章。</p>
+      ) : (
+        years.map((year) => (
+          <section class="year-block">
+            <h2 class="year-title">{year}</h2>
+            <ul class="year-posts">
+              {groupedByYear[year].map((post) => (
+                <li class="year-row">
+                  <time class="row-date" datetime={post.data.pubDate.toISOString()}>
+                    {formatShortDate(post.data.pubDate)}
+                  </time>
+                  <a href={`/posts/${post.id}`} class="cactus-link">
+                    {post.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      )
     }
   </div>
 </BaseLayout>
@@ -47,6 +51,11 @@ const years = Object.keys(groupedByYear).sort((a, b) => Number(b) - Number(a));
     font-weight: 700;
     color: var(--text-strong);
     letter-spacing: -0.02em;
+  }
+
+  .empty-hint {
+    color: var(--text-muted);
+    font-size: 0.92rem;
   }
 
   .year-block {

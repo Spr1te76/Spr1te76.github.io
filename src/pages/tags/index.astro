@@ -10,18 +10,22 @@ const tags = getAllTags(posts);
   <div class="container">
     <h1 class="page-title">标签</h1>
 
-    <ul class="tags-list">
-      {
-        tags.map(({ tag, count }) => (
-          <li>
-            <a href={`/tags/${encodeURIComponent(tag)}`} class="cactus-link">
-              #{tag}
-            </a>
-            <span class="count">({count})</span>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      tags.length === 0 ? (
+        <p class="empty-hint">暂无标签。</p>
+      ) : (
+        <ul class="tags-list">
+          {tags.map(({ tag, count }) => (
+            <li>
+              <a href={`/tags/${encodeURIComponent(tag)}`} class="cactus-link">
+                #{tag}
+              </a>
+              <span class="count">({count})</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </BaseLayout>
 
@@ -31,6 +35,11 @@ const tags = getAllTags(posts);
     font-size: 1.45rem;
     font-weight: 700;
     color: var(--text-strong);
+  }
+
+  .empty-hint {
+    color: var(--text-muted);
+    font-size: 0.92rem;
   }
 
   .tags-list {

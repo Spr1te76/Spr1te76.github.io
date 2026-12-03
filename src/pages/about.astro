@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../site.config';
 ---
 
-<BaseLayout title="关于" description={SITE.description}>
+<BaseLayout title="About" description={SITE.description}>
   <div class="container prose">
     <h1 class="about-title">About</h1>
 
@@ -11,10 +11,6 @@ import { SITE } from '../site.config';
       I'm <strong>{SITE.handle}</strong> ({SITE.author}), an in-house offensive security and red team engineer.
       My work centers on penetration testing, adversarial simulation, and vulnerability research.
     </p>
-
-    <blockquote>
-      <p>{SITE.tagline}</p>
-    </blockquote>
 
     <h2>Focus</h2>
     <ul>
